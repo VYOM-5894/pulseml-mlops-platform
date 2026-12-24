@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseML v3.0 — Unified MLOps Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <div><h1>PULSEML <span class="ver-tag">3.0</span></h1><p class="subtitle">Registry, Drift &amp; CI</p></div>
+        </div>
+        <div id="health-pill" class="status-pill"><span class="dot"></span><span id="health-text">Connecting...</span></div>
+      </div>
+      <nav class="rail-nav">
+        <button type="button" class="nav-tab active" data-tab="registry"><span>Model Registry</span><kbd class="nav-key">1</kbd></button>
+        <button type="button" class="nav-tab" data-tab="drift"><span>PSI Drift Audit</span><kbd class="nav-key">2</kbd></button>
+        <button type="button" class="nav-tab" data-tab="glossary"><span>Glossary</span><kbd class="nav-key">3</kbd></button>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="rail-link" href="/docs" target="_blank" rel="noopener"><span>Swagger API Docs</span><span>↗</span></a>
+        <a class="rail-link" href="/metrics" target="_blank" rel="noopener"><span>Prometheus /metrics</span><span>↗</span></a>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="workspace-header">
+        <div><h2 id="view-title">Model Registry &amp; Service Matrix</h2><p class="subtitle">Promotion gates &amp; container readiness across all 5 portfolio projects</p></div>
+        <span id="promo-pill" class="status-pill">—</span>
+      </header>
+
+      <section id="tab-registry" class="tab-panel active">
+        <div id="reg-grid" class="grid-symmetric" style="margin-bottom:20px;"></div>
+        <section class="panel">
+          <div class="panel-header"><h3>5-Project Docker &amp; CI Readiness</h3></div>
+          <pre id="svc-pre" class="code-block">Loading services...</pre>
+        </section>
+      </section>
+
+      <section id="tab-drift" class="tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card"><span class="metric-label">Max Feature PSI</span><strong id="d-psi" class="kpi-val">—</strong></div>
+          <div class="kpi-card"><span class="metric-label">Overall Status</span><strong id="d-status" class="kpi-val">—</strong></div>
+          <div class="kpi-card"><span class="metric-label">Score KS p-value</span><strong id="d-ks" class="kpi-val">—</strong></div>
+          <div class="kpi-card"><span class="metric-label">Score Mean Shift</span><strong id="d-mean" class="kpi-val">—</strong></div>
+        </div>
+        <section class="panel">
+          <div class="panel-header"><h3>Multi-Feature Drift Audit</h3>
+            <div class="presets">
+              <button type="button" class="preset-btn" data-shift="0.0">Healthy (0.00)</button>
+              <button type="button" class="preset-btn" data-shift="0.06">Moderate (+0.06)</button>
+              <button type="button" class="preset-btn" data-shift="0.18">Alert (+0.18)</button>
+            </div>
+          </div>
+          <pre id="drift-pre" class="code-block">—</pre>
+        </section>
+      </section>
+
+      <section id="tab-glossary" class="tab-panel">
+        <div class="grid-symmetric">
+          <section class="panel"><div class="panel-header"><h3>MLOps Terms</h3></div><dl class="glossary-list">
+            <div class="glossary-item"><dt>Promotion Gate</dt><dd>Automated validation threshold a model must pass before production.</dd></div>
+            <div class="glossary-item"><dt>PSI (Population Stability Index)</dt><dd>Measures feature/prediction shift (&lt;0.1 stable, 0.1–0.25 moderate, &gt;=0.25 alert).</dd></div>
+          </dl></section>
+          <section class="panel"><div class="panel-header"><h3>Observability Terms</h3></div><dl class="glossary-list">
+            <div class="glossary-item"><dt>KS Test</dt><dd>Statistical test checking whether live scores diverged from reference baseline.</dd></div>
+            <div class="glossary-item"><dt>Prometheus /metrics</dt><dd>Time-series endpoint scraped by Prometheus &amp; Grafana.</dd></div>
+          </dl></section>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

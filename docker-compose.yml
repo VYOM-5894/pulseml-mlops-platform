@@ -1,0 +1,9 @@
+services:
+  pulseml-gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ..:/workspace:ro
+    environment:
+      - PULSEML_WORKSPACE=/workspace
